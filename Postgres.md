@@ -4,11 +4,13 @@
 <details>
   <summary>Solution Details</summary>
   <p>
-`````xml``
-    ``<changeSet id="1" author="asarul" dbms="postgresql" >``
-        ``<sqlFile path="permissions_view_script/refresh_permissions_view.sql" relativeToChangelogFile="true" splitStatements="false"/>``
-    ``</changeSet>``
-```````
+Liquibase changelog file content:
+
+```xml
+<changeSet id="1" author="andrey" dbms="postgresql" >
+    <sqlFile path="permissions_view_script/refresh_permissions_view.sql" relativeToChangelogFile="true" splitStatements="false"/>
+</changeSet>
+```
 
 refresh_permissions_view.sql
 ```sql
