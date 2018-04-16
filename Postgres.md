@@ -1,0 +1,27 @@
+### Problem with dollar-quoted-in-postgresql 
+**Problem:** JDBC driver can't correctly interpret plpgsql separator $$.  
+**Solution:** Use separate file for each plpgsql block.  
+<details>
+  <summary>Solution Details</summary>
+  <p>
+`````xml``
+    ``<changeSet id="1" author="asarul" dbms="postgresql" >``
+        ``<sqlFile path="permissions_view_script/refresh_permissions_view.sql" relativeToChangelogFile="true" splitStatements="false"/>``
+    ``</changeSet>``
+```````
+
+refresh_permissions_view.sql
+```sql
+CREATE OR REPLACE FUNCTION refresh_permissions_view(force_refresh boolean default false)
+    RETURNS VOID AS $body$
+BEGIN
+    IF (EXISTS (SELECT 1 FROM permissions_view_refresh_log WHERE refreshed = false) OR force_refresh) THEN
+        REFRESH MATERIALIZED VIEW mv_users_permissions;
+        UPDATE permissions_view_refresh_log SET refreshed = true WHERE refreshed = false;
+    END IF;
+END
+$body$
+LANGUAGE plpgsql;
+```
+</p>
+</details>
