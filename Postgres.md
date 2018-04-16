@@ -1,4 +1,4 @@
-### Problem with dollar-quoted-in-postgresql 
+### 1. Problem with dollar-quoted-in-postgresql 
 **Problem:** JDBC driver can't correctly interpret plpgsql separator $$.  
 **Solution:** Use separate file for each plpgsql block.  
 <details>
@@ -26,4 +26,23 @@ $body$
 LANGUAGE plpgsql;
 ```
 </p>
+</details>
+
+### 2. Execute custom sql block
+<details>
+  <summary>Block example</summary>
+
+```sql
+DO $$
+DECLARE
+    tables varchar[] := ARRAY['t1','t2'];
+    t varchar;
+BEGIN
+    FOREACH t IN ARRAY tables
+    LOOP
+        EXECUTE format('DROP TABLE %s', t);
+    END LOOP;
+END
+$$;
+```
 </details>
