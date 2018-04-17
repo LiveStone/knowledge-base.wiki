@@ -1,12 +1,11 @@
 <details>
   <summary><b>Ice Factory</b></summary>
-  <p>
 
-Pros:
+**Pros:**
 * No need for 'this' & 'new'
 * Immutable result object (yet shallow)
 
-Cons:
+**Cons:**
 * A little bit complicated syntax.
 
 ```js
@@ -28,5 +27,5 @@ function makeSomething({ member }) {
 const thing = makeSomething();
 thing.secret; // undefined
 ```
-</p>
+
 </details>
