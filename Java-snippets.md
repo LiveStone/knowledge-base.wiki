@@ -1,4 +1,6 @@
-Test spawned thread
+<details>
+  <summary><b>JUnit: Test spawned thread</b></summary>
+
 ```java    
     @Test
     public void childThreadContext() throws Exception {
@@ -42,3 +44,4 @@ Test spawned thread
         }
     }
 ```
+</details>
