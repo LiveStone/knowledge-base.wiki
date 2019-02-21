@@ -29,3 +29,19 @@ thing.secret; // undefined
 ```
 
 </details>
+
+<details>
+  <summary><b>Call sequence for async jobs</b></summary>
+
+```js
+const waitFor = (ms) => new Promise(r => setTimeout(r, ms));
+
+[1, 2, 3].map((num) => async () => {
+    await waitFor(2000);
+    console.log(num);
+}).reduce((result, job) => result.then(() => job()), Promise.resolve());
+
+console.log('Done');
+```
+
+</details>
