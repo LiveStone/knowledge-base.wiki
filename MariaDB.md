@@ -13,3 +13,18 @@ SELECT * FROM INFORMATION_SCHEMA.SCHEMATA;
 ```sql
 ALTER DATABASE partsplanet CHARACTER SET = 'utf8' COLLATE = 'utf8_general_ci'
 ```
+
+* Change Table Engine
+```sql
+ALTER TABLE table_name ENGINE=InnoDB;
+```
+
+* Show more details on error
+```sql
+SHOW ENGINE INNODB STATUS;
+```
+
+* Change Table Collation and Char encoding
+```sql
+alter table <some_table> convert to character set utf8mb4 collate utf8mb4_unicode_ci;
+```
