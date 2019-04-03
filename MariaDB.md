@@ -28,3 +28,8 @@ SHOW ENGINE INNODB STATUS;
 ```sql
 alter table <some_table> convert to character set utf8mb4 collate utf8mb4_unicode_ci;
 ```
+
+* Show global vars
+```sql
+SHOW GLOBAL VARIABLES LIKE '%';
+```
