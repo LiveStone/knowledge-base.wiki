@@ -1,4 +1,4 @@
-EntityGraph
+1) EntityGraph
 
 ```java
 EntityGraph<Order> graph = this.em.createEntityGraph(Order.class);
@@ -10,7 +10,7 @@ hints.put("javax.persistence.loadgraph", graph);
 this.em.find(Order.class, orderId, hints);
 ```
 
-JPA view entity (no id required)
+2) JPA view entity (no id required)
 
 ```java
 @Immutable
@@ -31,7 +31,7 @@ public class RequiredCourseUnitView {
 }
 ```
 
-Spring Data & Entity Graph to solve N+1 problem:
+3) Spring Data & Entity Graph to solve N+1 problem:
 
 ```java
 @Data
