@@ -67,10 +67,13 @@ public class Participant {
 public interface ParticipantRepository extends CrudRepository<Participant, Long> {
 
     @EntityGraph(value = "withRespondent", type = EntityGraph.EntityGraphType.LOAD)
-    List<Participant> findByPeriod(String period);
+    List<ParticipantObservation> findAllByPeriod(String period);
+
+    List<ParticipantObservation> findByPeriod(String period);
 }
 ```
-Results in query:
+Data jpa affords several prefixes (find, get, ...) for a method name. One possibility is to use different prefixes with different named graphs.
+Calling findAllByPeriod results in query:
 ```sql
 select *
 from t_participant participan0_ left outer join t_respondent respondent1_ on participan0_.id_respondent=respondent1_.id_respondent 
