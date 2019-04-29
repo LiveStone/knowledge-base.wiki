@@ -30,3 +30,48 @@ public class RequiredCourseUnitView {
 
 }
 ```
+
+Spring Data & Entity Graph to solve N+1 problem:
+
+```java
+@Data
+@Entity
+@Table(name = "T_PARTICIPANT")
+@NamedEntityGraphs({
+        @NamedEntityGraph(name="withRespondent", attributeNodes = {
+                @NamedAttributeNode("respondent")
+        })
+})
+public class Participant {
+    @Id
+    @Column(name = "ID_PARTICIPANT")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SQ_T_PARTICIPANT")
+    @SequenceGenerator(sequenceName = "SQ_T_PARTICIPANT", allocationSize = 1, name = "SQ_T_PARTICIPANT")
+    private long idParticipant;
+
+    @Column(name = "ID_OBSERVATION_RESULT_TYPE")
+    private long idObservationResultType;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_RESPONDENT", updatable = false, insertable = false)
+    private Respondent respondent;
+
+    @Column(name = "ID_RESPONDENT")
+    private long  idRespondent;
+
+    @Column(name = "PERIOD")
+    private String  period;
+}
+```
+```java
+public interface ParticipantRepository extends CrudRepository<Participant, Long> {
+
+    @EntityGraph(value = "withRespondent", type = EntityGraph.EntityGraphType.LOAD)
+    List<Participant> findByPeriod(String period);
+}
+```
+Results in query:
+```sql
+select *
+from t_participant participan0_ left outer join t_respondent respondent1_ on participan0_.id_respondent=respondent1_.id_respondent 
+```
